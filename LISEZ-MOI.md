@@ -32,7 +32,11 @@ Ouvrez ensuite une nouvelle conversation.
 **2. Se connecter à KodeBan**
 
 Tapez `/mcp`, choisissez **kodeban**, puis **s'authentifier**. Votre navigateur ouvre kodeban.fr
-(connectez-vous si besoin) : cliquez sur **Autoriser**. C'est tout : revenez dans Claude Code.
+(connectez-vous si besoin) : saisissez votre **mot de passe KodeBan**, puis cliquez sur **Autoriser**.
+C'est tout : revenez dans Claude Code.
+
+Le mot de passe est redemandé même si vous êtes déjà connecté : l'accès donné à Claude Code ne
+s'arrête pas tout seul, et une session laissée ouverte ne doit pas suffire à le créer.
 
 L'accès ainsi donné apparaît dans KodeBan, **Mon profil › Clés d'accès** (« Claude Code (autorisé le
 …) »). Il permet de lire et de modifier vos projets et tâches avec vos droits, jamais de supprimer.
@@ -95,7 +99,10 @@ Clés d'accès** : révoquez l'accès « Claude Code (autorisé le …) ».
 
 ## En cas de souci
 
-- **« Branchez KodeBan »** : `/mcp` › kodeban › s'authentifier, puis **Autoriser** dans le navigateur.
+- **« Branchez KodeBan »** : `/mcp` › kodeban › s'authentifier, puis votre mot de passe et **Autoriser**
+  dans le navigateur.
+- **« Mot de passe actuel incorrect. » sur la page d'autorisation** : c'est celui de votre compte KodeBan ;
+  après plusieurs erreurs, attendez quelques minutes avant de réessayer.
 - **Accès révoqué dans le profil** : même geste, une nouvelle autorisation est créée.
 - **La page de choix ne s'ouvre pas** : l'adresse est affichée, ouvrez-la vous-même.
 - **Accès de votre organisation expiré** : voyez avec l'administrateur de votre organisation.
