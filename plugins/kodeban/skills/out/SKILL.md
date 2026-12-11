@@ -49,6 +49,11 @@ Rédige et montre la note finale, courte :
 
 Sans mot de passe, sans clé, sans donnée d'un client. Jamais la conversation recopiée.
 
+Les décisions et les questions notées dans cette conversation avec `/kodeban:decision` et
+`/kodeban:question` (commentaires « ✅ Décision » et « ❓ Question » de la tâche) y figurent aussi,
+en une ligne chacune ; dans « Où on en est », les décisions vont dans « Décisions qui tiennent », les
+questions encore ouvertes dans « Reste à faire ».
+
 Lis la tâche (`lire_tache`). Si elle a une adresse de suivi (`followEmail`), ajoute à la note un
 **message au demandeur** : la personne qui suit la tâche, souvent hors de l'équipe. Trois à cinq
 phrases, en mots simples : ce qui a changé pour elle, ce qu'elle peut faire maintenant. Ni jargon, ni

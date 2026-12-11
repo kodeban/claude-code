@@ -1,15 +1,17 @@
 # Le paquet KodeBan pour Claude Code
 
-Quatre commandes pour piloter votre travail dans [KodeBan](https://kodeban.fr) depuis Claude Code :
+Six commandes pour piloter votre travail dans [KodeBan](https://kodeban.fr) depuis Claude Code :
 
 | Commande | Ce qu'elle fait |
 |---|---|
 | `/kodeban:in` | je commence : choisir la tâche et ouvrir une session de travail |
 | `/kodeban:out` | j'ai fini, ou je m'arrête : clôturer la session avec sa note |
 | `/kodeban:todo` | je note une chose pour plus tard, sans quitter ce que je fais |
+| `/kodeban:question` (ou `/kodeban:?`) | je note une question à voir plus tard avec l'équipe |
+| `/kodeban:decision` | je note une décision prise, avec sa raison |
 | `/kodeban:prompt` | j'utilise un prompt de la banque de prompts |
 
-Rien ne se lance tout seul : seules ces quatre commandes agissent, et seulement quand vous les tapez.
+Rien ne se lance tout seul : seules ces commandes agissent, et seulement quand vous les tapez.
 
 Présentation illustrée : https://kodeban.fr/mcp
 
@@ -66,6 +68,18 @@ faire, prochaine étape) et demande « terminée ou à reprendre ? ». `/kodeban
 
 **`/kodeban:todo vérifier les marges à l'impression`** : crée une tâche dans la première colonne du
 tableau de la session, sans toucher à la session.
+
+**`/kodeban:question faut-il garder l'ancien export ?`** (ou `/kodeban:?`) : Claude rédige, sur la
+tâche de la session, un commentaire « ❓ Question » avec son contexte (les pistes, ce qui a été fait
+en attendant), vous le montre, puis l'ajoute avec votre accord et coche « Besoin d'aide » : la
+question apparaît dans « Demandes d'aide » chez les membres du projet, sans que personne soit
+prévenu. Sans texte, Claude reprend le dernier point resté ouvert dans la conversation.
+
+**`/kodeban:decision on garde MySQL`** : même chose avec un commentaire « ✅ Décision » (pourquoi, ce
+qui a été écarté), sans rien changer d'autre sur la tâche. À la clôture, `/kodeban:out` reprend ces
+décisions et ces questions dans la note et dans « Où on en est ».
+
+Sans session dans la conversation, ces deux commandes demandent le numéro de la tâche.
 
 **`/kodeban:prompt revue de code`** : cherche un prompt dans votre banque de prompts (les vôtres et
 ceux partagés par votre organisation) et l'applique à la conversation ; sans mots, vos favoris. Le

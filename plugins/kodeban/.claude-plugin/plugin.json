@@ -1,7 +1,7 @@
 {
   "name": "kodeban",
-  "version": "0.6.1",
-  "description": "Piloter son travail dans KodeBan : /kodeban:in (je commence), /kodeban:out (j'ai fini ou je m'arrête), /kodeban:todo (je note une chose pour plus tard), /kodeban:prompt (j'utilise un prompt de la banque).",
+  "version": "0.7.0",
+  "description": "Piloter son travail dans KodeBan : /kodeban:in (je commence), /kodeban:out (j'ai fini ou je m'arrête), /kodeban:todo (je note une chose pour plus tard), /kodeban:question ou /kodeban:? (une question pour l'équipe), /kodeban:decision (une décision prise), /kodeban:prompt (j'utilise un prompt de la banque).",
   "author": { "name": "KodeBan" },
   "homepage": "https://kodeban.fr",
   "license": "MIT",
