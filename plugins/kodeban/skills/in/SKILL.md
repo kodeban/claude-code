@@ -31,10 +31,31 @@ serait plus retrouvée. Fie-toi au site, pas à ta mémoire de la conversation.
 - Une session d'un autre poste (`workstation`), ou d'un dossier (`workdir`) sans rapport avec le
   tien (ni le même, ni un dossier qui contient l'autre) : c'est un autre travail. N'en parle pas et
   n'y touche pas.
-- Une autre session ouverte pour ce poste et ce dossier (restée ouverte) : montre-la (numéro et
-  titre de la tâche, date, dernière note) et propose : la clôturer « à reprendre » avec sa dernière
-  note, puis continuer ; ou tout annuler. Attends la réponse. Jamais de clôture sans réponse. Si la
-  note n'a pas de « reste à faire », demande-le avant de clôturer (le site refuserait).
+- Une autre session ouverte pour ce poste et un dossier lié au tien (le même, ou l'un contient
+  l'autre) : n'en dis rien pour l'instant. Garde-la : elle ne compte que si sa tâche est dans le même
+  tableau que la tâche choisie (étape 2 bis), le tableau de sa tâche étant `task.boardId`.
+
+## 2 bis. Une session restée ouverte dans le même tableau
+
+Une conversation peut travailler sur une tâche pendant qu'une autre conversation, dans le même
+dossier, travaille sur une tâche d'un autre tableau (par exemple une sous-tâche, dans le sous-tableau,
+pendant que sa tâche mère reste ouverte dans le tableau principal). Seules les sessions gardées à
+l'étape 2 dont la tâche est dans le **même tableau** que la tâche choisie comptent ; les autres : n'en
+parle pas et n'y touche pas. Un sous-tableau est un tableau à part entière.
+
+Le tableau de la tâche choisie : `boardId` de `lire_tache` (avec un numéro ou des mots), ou
+`task.boardId` de la réponse de la page de choix. Pas de `boardId` dans `lire_tache` (site plus
+ancien) : toutes les sessions gardées comptent.
+
+Pour chaque session qui compte, montre-la (numéro et titre de la tâche, date, dernière note) et
+propose :
+- avec un numéro ou des mots (fais-le juste avant `ouvrir_session`) : la clôturer « à reprendre » avec
+  sa dernière note, puis continuer ; ou tout annuler ;
+- après la page de choix (la session de cette conversation est déjà ouverte) : la clôturer « à
+  reprendre » avec sa dernière note ; ou la laisser ouverte ; dans les deux cas, on continue.
+
+Attends la réponse. Jamais de clôture sans réponse. Si la note n'a pas de « reste à faire »,
+demande-le avant de clôturer (le site refuserait).
 
 ## 3. Trouver la tâche
 
@@ -43,7 +64,7 @@ serait plus retrouvée. Fie-toi au site, pas à ta mémoire de la conversation.
   `kodeban-ouvrir <adresse>` ; si ça échoue, affiche l'adresse. Puis `lire_choix_tache`, avec
   `kodeban-pause 3` entre deux questions pendant la première minute, `kodeban-pause 10` ensuite,
   jusqu'à « chosen » ou « expired ». Expirée : dis-le et arrête-toi. Choisie : la session est déjà
-  ouverte par le site.
+  ouverte par le site ; fais l'étape 2 bis avec `task.boardId` de la réponse.
 - **Un numéro** : `lire_tache`. Introuvable : dis-le, n'ouvre rien.
 
 Le numéro d'une tâche est le « #12 » affiché sur le site : champ `number` des réponses, argument
@@ -54,7 +75,8 @@ Le numéro d'une tâche est le « #12 » affiché sur le site : champ `number` d
 
 Avec un numéro ou des mots : `lire_sessions` sur la tâche. Si une session est encore ouverte
 sur cette tâche ailleurs (autre poste, autre dossier, autre personne), signale-le en une ligne et
-demande avant d'ouvrir. Puis `ouvrir_session` (assistant `claude_code`, ton modèle, poste, dossier,
+demande avant d'ouvrir. Puis l'étape 2 bis, avec le `boardId` de `lire_tache` (avec des mots :
+lis la tâche trouvée avec `lire_tache`). Puis `ouvrir_session` (assistant `claude_code`, ton modèle, poste, dossier,
 `sessionRef` = la référence de cette conversation, `objective` = « à préciser »).
 
 ## 3 bis. Le bon dossier
